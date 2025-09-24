@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cyber-Inspired Dark Mode Variables */
+:root {
+  --background: 0 0% 0%;
+  --foreground: 0 0% 100%;
+  --card: 0 0% 7%;
+  --card-foreground: 0 0% 100%;
+  --popover: 0 0% 7%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 195 100% 50%;
+  --primary-foreground: 0 0% 0%;
+  --secondary: 0 0% 16%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 0 0% 16%;
+  --muted-foreground: 0 0% 69%;
+  --accent: 191 100% 50%;
+  --accent-foreground: 0 0% 0%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 0 0% 16%;
+  --input: 0 0% 16%;
+  --ring: 195 100% 50%;
+  --radius: 0.5rem;
+}
+
+/* Cyber-Inspired Dark Mode App Styles */
+body {
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #000000 0%, #121212 25%, #1C1C1C 50%, #121212 75%, #000000 100%);
+  color: #FFFFFF;
+  min-height: 100vh;
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+} Dark Mode App Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #000000 50%, #1a1a1a 75%, #0a0a0a 100%);
+  color: #D4AF37;
+  min-height: 100vh;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  background: linear-gradient(135deg, #000000 0%, #121212 100%);
+  color: #FFFFFF;
+  padding: 1rem 2rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 191, 255, 0.4), 0 0 40px rgba(0, 255, 255, 0.2);
+  border-bottom: 1px solid #2A2A2A;
+  backdrop-filter: blur(8px);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  background: linear-gradient(135deg, #00BFFF 0%, #00FFFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+}
+
+.app-main {
+  flex: 1;
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #121212 0%, #1C1C1C 100%);
+  backdrop-filter: blur(16px);
+  border-radius: 24px 24px 0 0;
+  margin-top: 20px;
+  border: 1px solid #2A2A2A;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 191, 255, 0.1);
+}
+
+.app-footer {
+  background: linear-gradient(135deg, #000000 0%, #121212 100%);
+  color: #FFFFFF;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 -4px 20px rgba(0, 191, 255, 0.4), 0 0 40px rgba(0, 255, 255, 0.2);
+  border-top: 1px solid #2A2A2A;
+  backdrop-filter: blur(8px);
+}
+
+/* Cyber-Inspired CV Upload Component */
+.cv-upload-container {
+  background: linear-gradient(145deg, #121212 0%, #1C1C1C 100%);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 191, 255, 0.3);
+  max-width: 600px;
+  margin: 0 auto;
+  border: 1px solid rgba(0, 191, 255, 0.5);
+}
+
+.file-input-container {
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.file-label {
+  display: block;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(135deg, #1C1C1C 0%, #2A2A2A 100%);
+  border: 2px dashed #00BFFF;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  color: #00BFFF;
+  font-weight: 500;
+  letter-spacing: 0.025em;
+}
+
+.file-label:hover {
+  background: linear-gradient(135deg, #00BFFF 0%, #00FFFF 100%);
+  border-color: #00FFFF;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 191, 255, 0.4), 0 0 30px rgba(0, 255, 255, 0.6);
+}
+
+input[type="file"] {
+  position: absolute;
+  width: 0.1px;
+  height: 0.1px;
+  opacity: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.upload-button {
+  display: block;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #00BFFF 0%, #00FFFF 100%);
+  color: #000000;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 191, 255, 0.3), 0 0 20px rgba(0, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+}
+
+.upload-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.upload-button:hover::before {
+  left: 100%;
+}
+
+.upload-button:hover {
+  background: linear-gradient(135deg, #1E90FF 0%, #00BFFF 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 191, 255, 0.5), 0 0 40px rgba(0, 255, 255, 0.4);
+}
+
+.upload-button:disabled {
+  background: linear-gradient(135deg, #FFF5E1 0%, #E8E8E8 100%);
+  color: #666666;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.error-message {
+  color: #FF6B6B;
+  margin-top: 0.5rem;
+  background: rgba(255, 107, 107, 0.15);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  border-left: 4px solid #FF6B6B;
+  font-weight: 500;
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.2);
+}
+
+.success-message {
+  color: #D4AF37;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(212, 175, 55, 0.2);
+  border-radius: 12px;
+  border-left: 4px solid #D4AF37;
+  font-weight: 500;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.upload-success-message {
+  background: linear-gradient(145deg, #1a1a1a 0%, #2a2a2a 100%);
+  border-radius: 20px;
+  padding: 2rem;
+  margin-top: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.4);
+  border: 2px solid rgba(212, 175, 55, 0.5);
+}
+
+.upload-success-message button {
+  display: block;
+  width: 100%;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  color: #D4AF37;
+  border: 2px solid #D4AF37;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1rem;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.upload-success-message button:hover {
+  background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%);
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4), 0 0 30px rgba(212, 175, 55, 0.2);
+}
+
+/* Dark Mode Luxury Design Utilities */
+.luxury-gradient-bg {
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 25%, #000000 50%, #1a1a1a 75%, #0a0a0a 100%);
+}
+
+.luxury-dark-bg {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 50%, #1a1a1a 100%);
+}
+
+.luxury-gold-text {
+  color: #D4AF37;
+  text-shadow: 0 2px 8px rgba(212, 175, 55, 0.5);
+}
+
+.luxury-black-text {
+  color: #D4AF37;
+}
+
+.luxury-cream-bg {
+  background-color: #2a2a2a;
+}
+
+.luxury-white-bg {
+  background-color: #1a1a1a;
+}
+
+/* Gold accent effects */
+.gold-border {
+  border: 2px solid #D4AF37;
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.gold-glow-strong {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.5), 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+/* Elegant transitions */
+.luxury-transition {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.luxury-hover-lift:hover {
+  transform: translateY(-3px);
+}
+
+.luxury-hover-glow:hover {
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Dark Mode Scroll bar luxury styling */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #D4AF37 0%, #F4D03F 100%);
+  border-radius: 6px;
+  border: 2px solid #1a1a1a;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #F4D03F 0%, #D4AF37 100%);
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+}
+
+/* Focus states for accessibility with luxury styling */
+.luxury-focus:focus {
+  outline: 2px solid #D4AF37;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+}
+
+/* Typography enhancements */
+.luxury-heading {
+  font-weight: 300;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.luxury-subheading {
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  color: #333333;
+}
+
+/* Animation for gold shimmer effect */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.gold-shimmer {
+  background: linear-gradient(90deg, #D4AF37 25%, #F4D03F 50%, #D4AF37 75%);
+  background-size: 200% 100%;
+  animation: goldShimmer 3s ease infinite;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Dark Mode Luxury card styling */
+.luxury-card {
+  background: linear-gradient(145deg, #1a1a1a 0%, #2a2a2a 100%);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.2);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  transition: all 0.4s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.7), 0 0 40px rgba(212, 175, 55, 0.4);
+}

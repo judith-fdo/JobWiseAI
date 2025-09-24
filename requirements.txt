@@ -1,0 +1,3 @@
+# Global requirements for the project
+reportlab
+requests
